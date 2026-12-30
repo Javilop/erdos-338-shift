@@ -1,0 +1,60 @@
+name: Verify the sparse translates for Erdős 338
+"on":
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: "3"
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify the source inventory and comparison headings
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          python3 -B verify.py --sources
+      - name: Install Lean 4.36.0 and verify the release digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst
+          echo "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch the pinned Mathlib dependency cache
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Algebra.BigOperators.Group.Finset.Basic \
+            Mathlib.Algebra.BigOperators.Group.Multiset.Basic \
+            Mathlib.Data.ENat.Lattice \
+            Mathlib.Data.Finset.Card \
+            Mathlib.Data.Finset.Powerset \
+            Mathlib.Data.Finset.Sort \
+            Mathlib.Data.Fintype.EquivFin \
+            Mathlib.Data.Multiset.Dedup \
+            Mathlib.Data.Multiset.Sum \
+            Mathlib.Data.Nat.ModEq \
+            Mathlib.Data.Set.Card \
+            Mathlib.Order.Filter.AtTopBot.Basic \
+            Mathlib.Order.Filter.AtTopBot.Finite \
+            Mathlib.Order.Interval.Finset.Nat \
+            Mathlib.Tactic.Choose \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.NormNum
+          git diff --exit-code -- lake-manifest.json
+      - name: Build the statement, proof and additional audits
+        run: lake build Challenge Solution AuditShift
+      - name: Check the proof sources and all 120 axiom reports
+        run: lake env python3 -B verify.py
+      - name: Replay the proof and additional results in a fresh kernel
+        run: lake env leanchecker --fresh -v AuditShift

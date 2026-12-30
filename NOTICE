@@ -1,0 +1,26 @@
+Sparse translates and the restricted order
+Copyright 2026 Javi Lopez. Released under the Apache License, Version 2.0.
+Javi Lopez coordinated this project. OpenAI Codex (Astra) developed the
+mathematical proofs, wrote the formalization and prepared the text.
+
+The four order definitions in Challenge.lean are adapted from the Formal
+Conjectures project, copyright 2026 The Formal Conjectures Authors,
+under the Apache License, Version 2.0. See LICENSE.
+https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean
+The solution uses the unchanged definitions file by Rahim Iqbal.
+https://github.com/abdulrahimiqbal/erdos338-complete/blob/07b506a8eb99095f154b56002b11b180aa406512/Erdos338/Defs.lean
+The statement includes the same restricted sumset convention.
+
+The 12 graph proof modules through Four.lean are unchanged from the
+author's previous comparison, under the same license.
+https://github.com/Javilop/erdos-338-four-vertices/tree/5a1edd19aab3d5b55ac322af283bd3b67895eebc
+PairSource, PairGame, PairPositive, PairDecision and PairPowers are
+unchanged from the same author's earlier order-three development.
+https://github.com/Javilop/erdos-338-pairs/tree/902394296b2488f3ad0be7d4f664bacda8932958
+The grouped Translate through Queries modules adapt the author's
+implementation accompanying the source paper to Lean module syntax.
+https://github.com/Javilop/erdos-338-restricted-order/tree/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba
+The inequality proof in the comb definition uses elementary natural
+number lemmas in both Challenge and Solution. Its endpoints are unchanged.
+These comparison declarations and audits concern the sparse translates,
+the decision and query bounds, obstructions and a covering result.

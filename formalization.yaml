@@ -1,0 +1,230 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Sparse translates and the restricted order"
+  description: >-
+    For an explicit family of additive bases of order three, the
+    restricted order is three exactly when a sequence of translate
+    counts has finite lower limit. Otherwise it is four. On a
+    subfamily with a known period one finite count suffices. Given
+    the first column and all distinct pair sums of the second, four
+    adaptive membership queries suffice to return four vertices in
+    the equality test, and three can fail. The same data and any
+    terminating membership search need not give an upper bound on
+    the number or the last position of missing collision totals.
+  authors: ["Javi Lopez"]
+  responsible_maintainers: ["Javi Lopez"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B13", "11B75", "05C75"]
+
+sources:
+  - title: "Sparse translates and the restricted order"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "formalizes"
+    id: "https://github.com/Javilop/erdos-338-restricted-order/blob/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba/papers/shift.pdf"
+    location: "Sections 1 to 10, with the qualifications below"
+    note: >-
+      The paper and the proof were developed together. The eight
+      comparisons isolate the order, graph, query and covering
+      assertions listed in the alignment.
+  - title: "When pair sums decide the restricted order"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/Javilop/erdos-338-restricted-order/blob/b235faf7d5253b232093630bbb601c852ca15fb2/papers/pairs.pdf"
+    location: "Order-three bases, column construction and row representations"
+    note: >-
+      We reuse the column construction. The new family has prescribed
+      translates, a different test, and undetermined missing totals
+      with both of the observed sets held fixed.
+  - title: "A note on vertex-critical induced subgraphs of shift graphs"
+    authors: ["Tomáš Kaiser", "Matěj Stehlík", "Riste Škrekovski", "Bjarne Toft"]
+    type: "paper"
+    relationship: "background"
+    id: "https://arxiv.org/abs/2601.16342"
+    location: "Introduction, definition of shift graphs"
+    note: >-
+      Background on the classical graph of Erdős and Hajnal.
+      The proof here checks its needed elementary contact property directly.
+  - title: "Four vertices detect equality of additive orders"
+    authors: ["Javi Lopez"]
+    type: "other"
+    relationship: "background"
+    id: "https://github.com/Javilop/erdos-338-restricted-order/blob/170623328e23853971f1801f8367d0e36a47f859/papers/four-vertices.pdf"
+    location: "General four-vertex equivalence"
+    note: >-
+      This earlier graph criterion is proved inside the project and
+      used in the implication from a clique bound to eventual coverage.
+  - title: "On bases with an exact order"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: "paper"
+    relationship: "background"
+    id: "https://www.renyi.hu/~p_erdos/1980-22.pdf"
+    location: "Remark 3(iii)"
+    note: >-
+      This asks for conditions giving equality of the two orders.
+
+related_formalizations:
+  - id: "https://github.com/Javilop/erdos-338-restricted-order/tree/166a19a1adab02eace4f1ba7e9d4a89fefbd63ba"
+    relationship: "adapts"
+    note: >-
+      Port of the author's implementation. The Shift modules are
+      grouped with public imports. The inequality for the comb is
+      proved by elementary lemmas in both statement and proof.
+      This port makes no independent priority claim.
+  - id: "https://github.com/Javilop/erdos-338-pairs/tree/902394296b2488f3ad0be7d4f664bacda8932958"
+    relationship: "adapts"
+    note: >-
+      The 18 modules through PairPowers are reused unchanged,
+      including Iqbal's definitions, the graph criterion and the
+      column lemmas. The comparison targets here are different.
+  - id: "https://github.com/Javilop/erdos-338-four-vertices/tree/5a1edd19aab3d5b55ac322af283bd3b67895eebc"
+    relationship: "adapts"
+    note: >-
+      The twelve graph proof modules through Four.lean are unchanged.
+      The graph equivalence itself is earlier work.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/1076d77b36b87e3b467fa87052a97951773191e9/FormalConjectures/ErdosProblems/338.lean"
+    relationship: "adapts"
+    note: "The four definitions of order in the Challenge use the catalogue conventions."
+  - id: "https://github.com/abdulrahimiqbal/erdos338-complete/blob/07b506a8eb99095f154b56002b11b180aa406512/Erdos338/Defs.lean"
+    relationship: "adapts"
+    note: "The proof imports the unchanged definitions file by Rahim Iqbal."
+
+status:
+  scope: >-
+    The eight comparison targets are proved. Each has one placeholder
+    in the independent statement file, outside the proof dependencies.
+    The equivalence assumes the specified class of bases. Its general
+    count test has unbounded quantifiers. The finite decision uses a
+    known period. Membership complexity counts queries after fixing
+    both data sets. The general covering result applies to any set
+    and budget. We make no claim to settle all of Erdős problem 338.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos338.Four.Pair.Shift.translates"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.periodic_test"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.four_queries"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.three_fail"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.no_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.negative_prefix"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.nine_labels"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Erdos338.Four.Pair.Shift.cover_exists"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex (Astra)"
+      tool_setup: >-
+        Developed the mathematics, formalized the proofs, wrote the
+        manuscript and prepared the comparison. Additional Codex
+        agents checked the mathematical arguments and examples.
+  notes: >-
+    Javi Lopez directed the project. Magnific supported the computation.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex (Astra)"]
+  notes: >-
+    The original implementation passed a focused fresh kernel replay.
+    The port passed a local comparison on exported declarations and
+    rejected eight altered statements or definitions. The paper has
+    been sent to Erdős Problem a Day. No human review is claimed.
+
+fidelity:
+  divergences: >-
+    The lower and upper graph bounds coincide formally at level zero.
+    Sharpness for general levels, the precise threshold formula, the
+    precise value of the finite lower limit and the chromatic argument
+    are written results outside this comparison. The obstruction to a
+    bound is expressed as finite prefix stability at the hub. A search
+    terminating there has this property. The tree theorem specifies
+    existence of a deterministic tree, with no running time bound.
+
+alignment:
+  namespace: "Erdos338.Four.Pair.Shift"
+  statements:
+    - source: "Sections 1 to 5, order and local forcing"
+      lean: "Erdos338.Four.Pair.Shift.translates"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 5, a finite decision under a periodicity promise"
+      lean: "Erdos338.Four.Pair.Shift.periodic_test"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 9, four adaptive membership queries suffice"
+      lean: "Erdos338.Four.Pair.Shift.four_queries"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 9, impossibility with three queries"
+      lean: "Erdos338.Four.Pair.Shift.three_fail"
+      module: "Solution"
+      status: "proved"
+    - source: "Sections 6 and 9, a bound fails at some completion"
+      lean: "Erdos338.Four.Pair.Shift.no_bound"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 10, local forcing on negative examples"
+      lean: "Erdos338.Four.Pair.Shift.negative_prefix"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 7 at level zero, sharpness of nine labels"
+      lean: "Erdos338.Four.Pair.Shift.nine_labels"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 10, a necessary cover for arbitrary sets"
+      lean: "Erdos338.Four.Pair.Shift.cover_exists"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  We thank the Mathlib and Formal Conjectures contributors, Rahim Iqbal
+  for the shared definitions and an Erdős Problem a Day reviewer for
+  asking whether pair sums can force a clique before locating failures.

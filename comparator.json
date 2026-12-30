@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos338.Four.Pair.Shift.translates",
+    "Erdos338.Four.Pair.Shift.periodic_test",
+    "Erdos338.Four.Pair.Shift.four_queries",
+    "Erdos338.Four.Pair.Shift.three_fail",
+    "Erdos338.Four.Pair.Shift.no_bound",
+    "Erdos338.Four.Pair.Shift.negative_prefix",
+    "Erdos338.Four.Pair.Shift.nine_labels",
+    "Erdos338.Four.Pair.Shift.cover_exists"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,54 @@
+name = "SparseTranslates"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "AuditShift"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Erdos338"
+
+[[lean_lib]]
+name = "ShiftProof"
+roots = [
+  "Progressions",
+  "Relations",
+  "Expansion",
+  "Equality",
+  "RigidityCore",
+  "RigidityLabels",
+  "Rigidity",
+  "Petal",
+  "PetalCore",
+  "PetalGap",
+  "BadFlower",
+  "Four",
+  "PairSource",
+  "PairGame",
+  "PairPositive",
+  "PairDecision",
+  "PairPowers",
+  "Translate",
+  "Digits",
+  "Transfers",
+  "Moves",
+  "SparseOrder",
+  "CombDecision",
+  "Ambiguity",
+  "LowerBound",
+  "Bands",
+  "LocalInput",
+  "Separation",
+  "Queries",
+]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "AuditShift"
