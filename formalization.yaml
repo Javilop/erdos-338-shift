@@ -4,15 +4,22 @@ version: "v0.4"
 project:
   name: "Sparse translates and the restricted order"
   description: >-
-    For an explicit family of additive bases of order three, the
-    restricted order is three exactly when a sequence of translate
-    counts has finite lower limit. Otherwise it is four. On a
-    subfamily with a known period one finite count suffices. Given
-    the first column and all distinct pair sums of the second, four
-    adaptive membership queries suffice to return four vertices in
-    the equality test, and three can fail. The same data and any
-    terminating membership search need not give an upper bound on
-    the number or the last position of missing collision totals.
+    In this family of bases of order three a cell is clear if it has
+    no earlier contacts. With arbitrarily late clear cells the
+    restricted order is three exactly when the translate counts
+    have finite lower limit, and four otherwise. On the periodic
+    comb with a known period, one count suffices. If counts at most r
+    recur arbitrarily late, the first column and all sums of two
+    distinct members of the second let us find a four-vertex clique
+    for any 2r+9 labels in at most four membership queries. With arbitrarily
+    late clear cells, three queries can fail on the unmarked core.
+    If clear cells occur arbitrarily late and all sufficiently late
+    cells are unmarked, any proposed bound computed by a membership
+    search terminating at the hub underestimates both the number and
+    the last position of missing collision totals on some completion.
+    For any set of natural numbers a uniform four-vertex guarantee
+    on m collision labels implies a cover of the missing collision
+    totals by fewer than m intervals [s, 4s].
   authors: ["Javi Lopez"]
   responsible_maintainers: ["Javi Lopez"]
   license: "Apache-2.0"
@@ -99,11 +106,13 @@ status:
   scope: >-
     The eight comparison targets are proved. Each has one placeholder
     in the independent statement file, outside the proof dependencies.
-    The equivalence assumes the specified class of bases. Its general
-    count test has unbounded quantifiers. The finite decision uses a
-    known period. Membership complexity counts queries after fixing
-    both data sets. The general covering result applies to any set
-    and budget. We make no claim to settle all of Erdős problem 338.
+    The order test and the three-query lower bound assume arbitrarily
+    late cells with no earlier contacts. The lower bound uses the
+    unmarked core. The finite decision on the comb uses a known
+    period. The four-query tree assumes a fixed count bound recurs
+    arbitrarily late, with both data sets given. The general covering
+    result applies to any set and budget. We make no claim to settle
+    all of Erdős problem 338.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -183,10 +192,13 @@ fidelity:
     The lower and upper graph bounds coincide formally at level zero.
     Sharpness for general levels, the precise threshold formula, the
     precise value of the finite lower limit and the chromatic argument
-    are written results outside this comparison. The obstruction to a
-    bound is expressed as finite prefix stability at the hub. A search
-    terminating there has this property. The tree theorem specifies
-    existence of a deterministic tree, with no running time bound.
+    are written results outside this comparison. The obstruction
+    concerns hubs with arbitrarily late cells free of earlier contacts
+    and all sufficiently late cells unmarked. Any proposed bound
+    stable on some finite membership prefix of such a hub fails on a
+    completion with the same observations. A search terminating at
+    the hub has this stability. The tree theorem specifies existence
+    of a deterministic tree, with no running time bound.
 
 alignment:
   namespace: "Erdos338.Four.Pair.Shift"

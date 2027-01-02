@@ -21,6 +21,12 @@ the digit positions, the translates, and the freedom to enlarge Q while
 preserving D. The parameters encoding the interval endpoints and the marked
 cells are absent from the count.
 
+Each cell has an interval. Two different cells are in contact if one
+interval ends where the other begins. A cell is **clear** if it has no
+contact with any earlier cell. Leaving a cell unmarked does not make it
+clear. For example, consecutive intervals [i, i+1] meet even if there
+are no marks.
+
 A challenge gives distinct nonnegative labels. An admissible vertex is a sum
 of at most three distinct members of A. Two vertices are adjacent when their
 sum equals the sum of two different input labels. The requested output is
@@ -35,8 +41,8 @@ The eight theorems below are in `Erdos338.Four.Pair.Shift`.
 | `translates` | With arbitrarily late cells clear of earlier contacts, the restricted order is three exactly when the counts have finite lower limit. Otherwise it is four. A single active count at most r forces a clique on any 2r+9 labels below 120pⱼ+14, even without the clear-cell hypothesis. |
 | `periodic_test` | On the comb with known period T from the starting cell N, find N in the first column and test whether the count at 2(N+T) vanishes. At every N both outcomes occur even at period one. |
 | `four_queries` | Given P, D and the labels, if counts at most r recur arbitrarily late, a decision tree of depth at most four returns a clique on 2r+9 labels. Each branch tests membership of one integer in A. |
-| `three_fail` | For the unmarked core there are arbitrarily late collision inputs where three queries cannot guarantee a common answer at every leaf. This holds for any chosen prefix length. |
-| `no_bound` | With the same observed sets, a proposed bound locally constant at the hub fails on a positive completion. There are more missing collision totals than the bound, all beyond it. Any terminating adaptive search at the hub reads finitely many bits and has this local constancy property. |
+| `three_fail` | Assume there are arbitrarily late clear cells. For the unmarked core there are then arbitrarily late collision inputs where three queries cannot guarantee a common answer at every leaf, for any chosen number of labels. |
+| `no_bound` | Assume there are arbitrarily late clear cells and every sufficiently late cell is unmarked. Any proposed bound B stable on a finite membership prefix of the hub fails on some completion of restricted order three with the same observed sets. At least B+1 missing collision totals lie beyond B. A search terminating at the hub reads finitely many bits and has this stability. |
 | `negative_prefix` | A basis of restricted order four can agree with the unmarked example on any specified finite prefix and still have a late column of count zero. |
 | `nine_labels` | At level zero, nine labels always suffice and eight may fail even when each input label has a repeated-summand representation. |
 | `cover_exists` | For every set and every budget, a uniform win on m collision labels implies a cover of failed collision totals by fewer than m intervals [s,4s]. |
